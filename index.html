@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howoyakei New Delhi — Pure Vegetarian Fine Dining</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium custom scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0a09; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #451a03; 
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706; 
+    }
+    
+    .animate-fadeIn {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-stone-950 text-stone-100 font-sans selection:bg-amber-500 selection:text-stone-950 overflow-x-hidden">
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-stone-900 border border-amber-500 text-amber-200 px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 hidden animate-bounce">
+    <span class="text-xl">✨</span>
+    <p id="toast-message" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- ================= HEADER & BRANDING ================= -->
+  <header class="sticky top-0 z-50 bg-stone-950/95 backdrop-blur-md border-b border-amber-950/50 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full border border-amber-500/50 flex items-center justify-center bg-gradient-to-br from-emerald-950 to-stone-900 shadow-inner">
+          <span class="text-amber-400 font-serif text-2xl font-bold tracking-widest">H</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-serif font-bold tracking-wider text-amber-100">HOWOYAKEI</h1>
+            <span class="bg-emerald-900/80 border border-emerald-500/50 text-emerald-300 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Pure Veg
+            </span>
+          </div>
+          <p class="text-xs text-stone-400 font-medium tracking-widest uppercase">New Delhi • Five Global Cuisines</p>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="flex items-center gap-1 md:gap-4 bg-stone-900/80 p-1 rounded-full border border-stone-800">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all bg-amber-500 text-stone-950 shadow-md">
+          <span>🕌</span><span>Heritage</span>
+        </button>
+        <button onclick="switchTab('menu')" id="nav-menu" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-stone-400 hover:text-stone-100 hover:bg-stone-800">
+          <span>📖</span><span>80-Page Menu</span>
+        </button>
+        <button onclick="switchTab('alchemist')" id="nav-alchemist" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-stone-400 hover:text-stone-100 hover:bg-stone-800">
+          <span>✨</span><span>Platter Builder</span>
+        </button>
+        <button onclick="switchTab('booking')" id="nav-booking" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all text-stone-400 hover:text-stone-100 hover:bg-stone-800">
+          <span>🍽️</span><span>Book a Table</span>
+        </button>
+      </nav>
+
+      <!-- Reservation CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <button onclick="switchTab('booking')" class="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-bold px-4 py-2 rounded-lg text-sm transition-all transform hover:scale-105">
+          Reserve a Table
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT WRAPPER ================= -->
+  <main class="pb-24">
+
+    <!-- ================= SECTION 1: HOME / HERITAGE AMBIANCE ================= -->
+    <section id="tab-home" class="tab-section animate-fadeIn">
+      
+      <!-- Hero Splash -->
+      <div class="relative min-h-[85vh] flex items-center justify-center px-4 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950 via-stone-950 to-stone-950">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="relative max-w-5xl mx-auto text-center z-10 py-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-950/50 border border-amber-500/40 rounded-full mb-6">
+            <span class="text-amber-400 text-xs tracking-widest uppercase font-semibold">Delhi's Finest Vegetarian Sanctuary</span>
+          </div>
+          
+          <h2 class="text-5xl md:text-8xl font-serif font-black tracking-tight mb-6 bg-gradient-to-b from-stone-100 via-amber-200 to-amber-400 bg-clip-text text-transparent">
+            Where Royalty Meets <br/>
+            <span class="italic font-normal">Pure Vegetarian</span> Art
+          </h2>
+          
+          <p class="text-stone-300 text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+            Nestled in the heart of historic <span className="text-amber-300 font-semibold">New Delhi</span>, Howoyakei elevates plant-based dining to royal heights. Journey through our gargantuan culinary catalog celebrating five sovereign global cuisines.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="switchTab('menu')" class="px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-amber-500/20 text-base flex items-center gap-2">
+              <span>Explore 80-Page Menu</span>
+              <span>📖</span>
+            </button>
+            <button onclick="switchTab('alchemist')" class="px-8 py-4 rounded-xl border border-stone-700 bg-stone-900/60 hover:bg-stone-800 text-stone-100 font-medium transition-all transform hover:-translate-y-1 text-base flex items-center gap-2">
+              <span>Build Platter</span>
+              <span>✨</span>
+            </button>
+          </div>
+
+          <!-- Micro Highlights -->
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-20 pt-10 border-t border-stone-900">
+            <div class="bg-stone-900/40 border border-stone-800/60 p-4 rounded-xl">
+              <p class="text-amber-400 font-bold text-lg font-serif">40 Pages</p>
+              <p class="text-xs text-stone-400">Indian Cuisine</p>
+            </div>
+            <div class="bg-stone-900/40 border border-stone-800/60 p-4 rounded-xl">
+              <p class="text-amber-400 font-bold text-lg font-serif">10 Pages</p>
+              <p class="text-xs text-stone-400">Italian Fare</p>
+            </div>
+            <div class="bg-stone-900/40 border border-stone-800/60 p-4 rounded-xl">
+              <p class="text-amber-400 font-bold text-lg font-serif">10 Pages</p>
+              <p class="text-xs text-stone-400">Chinese Wok</p>
+            </div>
+            <div class="bg-stone-900/40 border border-stone-800/60 p-4 rounded-xl">
+              <p class="text-amber-400 font-bold text-lg font-serif">10 Pages</p>
+              <p class="text-xs text-stone-400">Spanish Tapas</p>
+            </div>
+            <div class="bg-stone-900/40 border border-stone-800/60 p-4 rounded-xl">
+              <p class="text-amber-400 font-bold text-lg font-serif">10 Pages</p>
+              <p class="text-xs text-stone-400">Mexican Fiesta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI FLAVOR MATCHMAKER -->
+      <div class="max-w-6xl mx-auto px-4 py-16">
+        <div class="bg-gradient-to-br from-stone-900 to-emerald-950/50 border border-emerald-900/60 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="max-w-3xl">
+            <span class="text-emerald-400 text-xs uppercase tracking-widest font-bold">Unsure where to start?</span>
+            <h3 class="text-3xl md:text-4xl font-serif font-bold mt-2 mb-4 text-stone-100">
+              Consult the Flavor Matchmaker
+            </h3>
+            <p class="text-stone-300 text-sm md:text-base mb-8">
+              Our dynamic recommendation intelligence matches your present mood, spice affinity, and current climate with a customized three-course degustation menu selected directly from our 80-page master volume.
+            </p>
+
+            <!-- Wizard Panel -->
+            <div id="matchmaker-panel" class="bg-stone-950/80 border border-stone-800 rounded-2xl p-6 md:p-8">
+              <!-- Wizard Step Content will inject dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DINING SPACES -->
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+          <span class="text-amber-500 text-xs font-semibold uppercase tracking-widest">Atmosphere</span>
+          <h3 class="text-4xl font-serif font-bold mt-2 text-stone-100">Breathtaking Sanctuaries</h3>
+          <p class="text-stone-400 text-sm max-w-xl mx-auto mt-2">Three uniquely designed dining micro-environments situated elegantly in New Delhi.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="group bg-stone-900/60 border border-stone-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all flex flex-col h-full">
+            <div class="h-56 relative overflow-hidden">
+              <div class="absolute inset-0 bg-stone-950/20 z-10 group-hover:bg-stone-950/0 transition-all"></div>
+              <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&q=80&w=600" alt="Qutub Overlook Terrace" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600'">
+              <span class="absolute bottom-4 left-4 z-20 bg-amber-500 text-stone-950 font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Romantic Rooftop</span>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-grow">
+              <div>
+                <h4 class="font-serif font-bold text-xl text-stone-100 group-hover:text-amber-400 transition-colors mb-2">The Qutub Overlook Terrace</h4>
+                <p class="text-stone-400 text-sm leading-relaxed">An outdoor terrace floating above the tree canopy, framed by direct, uninterrupted sunset views of the magnificent Qutub Minar.</p>
+              </div>
+              <button onclick="setSpaceAndBook('The Qutub Overlook Terrace')" class="mt-6 text-xs text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-amber-300 hover:underline self-start">Reserve in this Space ➔</button>
+            </div>
+          </div>
+
+          <div class="group bg-stone-900/60 border border-stone-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all flex flex-col h-full">
+            <div class="h-56 relative overflow-hidden">
+              <div class="absolute inset-0 bg-stone-950/20 z-10 group-hover:bg-stone-950/0 transition-all"></div>
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600" alt="The Golden Vault" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600'">
+              <span class="absolute bottom-4 left-4 z-20 bg-amber-500 text-stone-950 font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Intimate Luxury</span>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-grow">
+              <div>
+                <h4 class="font-serif font-bold text-xl text-stone-100 group-hover:text-amber-400 transition-colors mb-2">The Golden Vault</h4>
+                <p class="text-stone-400 text-sm leading-relaxed">An opulent indoor cellar lined with polished brass arches, warm candelabras, and plush private chambers fit for Mughal emperors.</p>
+              </div>
+              <button onclick="setSpaceAndBook('The Golden Vault')" class="mt-6 text-xs text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-amber-300 hover:underline self-start">Reserve in this Space ➔</button>
+            </div>
+          </div>
+
+          <div class="group bg-stone-900/60 border border-stone-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all flex flex-col h-full">
+            <div class="h-56 relative overflow-hidden">
+              <div class="absolute inset-0 bg-stone-950/20 z-10 group-hover:bg-stone-950/0 transition-all"></div>
+              <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=600" alt="The Mughal Glasshouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600'">
+              <span class="absolute bottom-4 left-4 z-20 bg-amber-500 text-stone-950 font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Garden Atrium</span>
+            </div>
+            <div class="p-6 flex flex-col justify-between flex-grow">
+              <div>
+                <h4 class="font-serif font-bold text-xl text-stone-100 group-hover:text-amber-400 transition-colors mb-2">The Mughal Glasshouse</h4>
+                <p class="text-stone-400 text-sm leading-relaxed">A stunning soaring climate-controlled glass atrium containing lush, biological green walls, water fountains, and jasmine trees.</p>
+              </div>
+              <button onclick="setSpaceAndBook('The Mughal Glasshouse')" class="mt-6 text-xs text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-amber-300 hover:underline self-start">Reserve in this Space ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: INTERACTIVE 80-PAGE MENU BOOK ================= -->
+    <section id="tab-menu" class="tab-section hidden animate-fadeIn">
+      <div class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Menu Header & Search -->
+        <div class="flex flex-col gap-6 mb-8 border-b border-stone-900 pb-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-amber-500 text-xs font-semibold uppercase tracking-widest">Interactive Culinary Catalogue</span>
+              <h2 class="text-4xl font-serif font-extrabold text-stone-100 mt-1">Our Magnum Opus Menu</h2>
+              <p class="text-stone-400 text-sm mt-1">Flipping through 80 designated pages of handcrafted, 100% pure vegetarian culinary bliss.</p>
+            </div>
+
+            <!-- Instant Search Input -->
+            <div class="relative max-w-sm w-full">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">🔍</div>
+              <input type="text" id="menu-search" oninput="handleMenuSearch()" placeholder="Search menu (e.g., Paneer, Truffle, Paella)..." class="w-full bg-stone-900 text-stone-100 pl-10 pr-10 py-3 rounded-xl border border-stone-800 focus:outline-none focus:border-amber-500 text-sm transition-all shadow-inner">
+              <button onclick="clearMenuSearch()" id="search-clear-btn" class="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-200 hidden">✕</button>
+            </div>
+          </div>
+
+          <!-- Active Cuisine Selector -->
+          <div class="flex flex-wrap items-center gap-2 bg-stone-900/40 p-2 rounded-2xl border border-stone-900" id="cuisine-selectors">
+            <!-- Dynamically injected cuisine buttons -->
+          </div>
+        </div>
+
+        <!-- SEARCH RESULTS CONTAINER -->
+        <div id="search-results-panel" class="bg-stone-950 border border-stone-800 rounded-3xl p-6 md:p-10 min-h-[50vh] hidden">
+          <div class="flex items-center justify-between border-b border-stone-800 pb-6 mb-6">
+            <h3 id="search-results-title" class="font-serif font-bold text-2xl text-amber-400">Filtered Discoveries</h3>
+            <button onclick="clearMenuSearch()" class="text-stone-400 hover:text-stone-200 text-sm flex items-center gap-1 underline">Clear Search & View Book</button>
+          </div>
+          <div id="search-results-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- MAIN MENU BOOK CONTAINER -->
+        <div id="menu-book-panel" class="relative">
+          <div class="bg-gradient-to-br from-stone-900 via-emerald-950 to-stone-900 border-[6px] border-amber-500/30 rounded-3xl p-4 md:p-8 shadow-2xl relative">
+            
+            <!-- Decorative gold metal corners -->
+            <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-amber-400/80 rounded-tl-xl"></div>
+            <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-amber-400/80 rounded-tr-xl"></div>
+            <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-amber-400/80 rounded-bl-xl"></div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-amber-400/80 rounded-br-xl"></div>
+
+            <!-- Inner Page Sheet -->
+            <div class="bg-stone-100 text-stone-900 rounded-2xl shadow-inner min-h-[550px] p-6 md:p-12 relative overflow-hidden flex flex-col justify-between">
+              <!-- Watermark Leaf Pattern -->
+              <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#059669_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none"></div>
+              
+              <!-- Page Header Info -->
+              <div class="flex flex-col md:flex-row items-center justify-between border-b border-stone-300 pb-4 mb-6 relative z-10">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl">🌿</span>
+                  <div>
+                    <h3 class="font-serif font-black tracking-wider text-2xl uppercase text-emerald-900">HOWOYAKEI CULINARY ARCHIVE</h3>
+                    <p id="menu-volume-title" class="text-stone-500 text-xs font-semibold uppercase tracking-widest">Volume: Indian Cuisine</p>
+                  </div>
+                </div>
+                <div class="mt-3 md:mt-0 flex items-center gap-2">
+                  <span class="text-[11px] bg-stone-200 border border-stone-300 font-bold px-3 py-1 rounded-full text-stone-700 tracking-wider uppercase">100% Pure Vegetarian / Eggless</span>
+                  <span class="text-[11px] bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold px-3 py-1 rounded-full uppercase">Fresh Ingredients</span>
+                </div>
+              </div>
+
+              <!-- Page Grid Content -->
+              <div class="grid md:grid-cols-12 gap-8 items-stretch relative z-10">
+                <!-- Left Column -->
+                <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-stone-300 pb-6 md:pb-0 md:pr-8 flex flex-col justify-between">
+                  <div>
+                    <div id="page-indicator-label" class="text-amber-600 font-mono text-sm uppercase tracking-widest font-bold mb-1">Page 1 of 40</div>
+                    <h4 id="page-title" class="font-serif text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">Royal Welcoming Elixirs</h4>
+                    <p id="page-category" class="text-emerald-800 font-semibold text-xs tracking-wider uppercase mt-2 mb-4">Section: Beverages</p>
+                    <p id="cuisine-tagline" class="text-stone-600 text-sm leading-relaxed italic">"A Royal Passage through the Spice Routes of Hindostan"</p>
+                  </div>
+                  <div class="hidden md:flex items-center justify-center bg-stone-200/50 border border-stone-300/60 rounded-xl p-4 mt-6">
+                    <div class="text-center">
+                      <p id="cuisine-theme-icon" class="text-3xl mb-1">📿</p>
+                      <p class="text-[10px] text-stone-500 font-mono tracking-widest uppercase">Howoyakei New Delhi</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Food List -->
+                <div class="md:col-span-8 flex flex-col justify-center gap-6" id="menu-items-list">
+                  <!-- Dish items will load dynamically here -->
+                </div>
+              </div>
+
+              <!-- Page Controls -->
+              <div class="mt-12 pt-6 border-t border-stone-300 flex items-center justify-between relative z-10">
+                <button onclick="prevMenuPage()" id="prev-page-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-semibold text-xs uppercase tracking-wider transition-all bg-white hover:bg-stone-50 shadow-sm">◀ Previous Page</button>
+                
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-stone-500 uppercase tracking-widest font-semibold hidden md:inline">Go to Page:</span>
+                  <select id="page-jump-select" onchange="jumpToMenuPage(this.value)" class="bg-white text-stone-950 font-mono font-bold text-xs border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-800"></select>
+                </div>
+
+                <button onclick="nextMenuPage()" id="next-page-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 text-stone-800 font-semibold text-xs uppercase tracking-wider transition-all bg-white hover:bg-stone-50 shadow-sm">Next Page ▶</button>
+              </div>
+
+            </div>
+          </div>
+          
+          <div class="flex justify-between items-center mt-4 px-2 text-stone-400 text-xs">
+            <p>📖 Premium Leather Binding Model • Delhi-Vasant Kunj Reserve Vault</p>
+            <p class="font-mono text-amber-500">Howoyakei Pure Veg Master Edition 2026</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: THE CULINARY ALCHEMIST (PLATTER BUILDER) ================= -->
+    <section id="tab-alchemist" class="tab-section hidden animate-fadeIn">
+      <div class="max-w-6xl mx-auto px-4 py-8">
+        
+        <div class="text-center mb-10">
+          <span class="text-amber-500 text-xs font-semibold uppercase tracking-widest">Interactive Culinary Workshop</span>
+          <h2 class="text-4xl font-serif font-bold text-stone-100 mt-1">The Culinary Alchemist</h2>
+          <p class="text-stone-400 text-sm max-w-2xl mx-auto mt-2">Experiment across global boundaries. Assemble your personalized 5-tier fusion feast platter from any combination of Indian, Spanish, Italian, Mexican, or Chinese components.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Panel: Platter Board -->
+          <div class="lg:col-span-5 bg-stone-900 border border-stone-800 rounded-3xl p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif font-bold text-xl text-stone-100 mb-6 flex items-center gap-2">
+                <span>🍽️</span> Platter Construction Board
+              </h3>
+
+              <!-- Platter Slots -->
+              <div class="space-y-4" id="platter-slots-container">
+                <!-- Dynamically populated slots -->
+              </div>
+            </div>
+
+            <!-- Platter Stats & Locking -->
+            <div class="mt-8 pt-6 border-t border-stone-800">
+              <div class="grid grid-cols-2 gap-4 mb-6">
+                <div>
+                  <span class="text-[10px] text-stone-400 uppercase tracking-widest font-bold block mb-1">Dynamic Flavor Balance</span>
+                  <div class="space-y-2">
+                    <div>
+                      <div class="flex justify-between text-[11px] text-stone-400"><span>Umami</span><span id="stat-umami">20%</span></div>
+                      <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="bar-umami" class="h-full bg-amber-400 transition-all" style="width: 20%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-stone-400"><span>Sweetness</span><span id="stat-sweet">10%</span></div>
+                      <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="bar-sweet" class="h-full bg-pink-400 transition-all" style="width: 10%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-stone-400"><span>Spiciness</span><span id="stat-spice">10%</span></div>
+                      <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="bar-spice" class="h-full bg-red-500 transition-all" style="width: 10%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-stone-400"><span>Freshness</span><span id="stat-fresh">20%</span></div>
+                      <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="bar-fresh" class="h-full bg-emerald-400 transition-all" style="width: 20%"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-right flex flex-col justify-end">
+                  <span class="text-[10px] text-stone-400 uppercase tracking-widest block">Estimated Platter Value</span>
+                  <p class="text-3xl font-serif font-black text-amber-400" id="platter-total-price">₹0</p>
+                  <p class="text-[10px] text-stone-500 italic mt-0.5">Plus local taxes</p>
+                </div>
+              </div>
+
+              <button onclick="lockPlatter()" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-black py-4 rounded-xl text-xs uppercase tracking-widest transition-all">Lock Platter Creation 🔒</button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Ingredient options list -->
+          <div class="lg:col-span-7 bg-stone-900 border border-stone-800 rounded-3xl p-6 md:p-8">
+            <div id="alchemist-editor" class="hidden animate-fadeIn">
+              <div class="flex items-center justify-between border-b border-stone-800 pb-4 mb-6">
+                <div>
+                  <span class="text-amber-500 text-xs font-semibold uppercase tracking-widest">Alchemist Selection</span>
+                  <h4 class="font-serif font-bold text-2xl text-stone-100 mt-1" id="alchemist-selection-title">Select your foundation base</h4>
+                </div>
+                <button onclick="closeAlchemistSelection()" class="text-xs bg-stone-800 hover:bg-stone-700 text-stone-300 px-3 py-1.5 rounded-lg border border-stone-700 transition-all">✕ Close Selection</button>
+              </div>
+              <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2" id="alchemist-options-container"></div>
+            </div>
+
+            <div id="alchemist-empty-state" class="h-full flex flex-col items-center justify-center text-center py-20">
+              <div class="w-16 h-16 rounded-full bg-stone-800 flex items-center justify-center text-3xl mb-4">✨</div>
+              <h4 class="font-serif font-bold text-xl text-stone-200">The Crucible Awaits</h4>
+              <p class="text-stone-400 text-sm max-w-sm mx-auto mt-2 leading-relaxed">Please select any platter slot on the left panel (such as "Foundation Base" or "Hero Warm Side") to explore artisanal ingredients.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: TABLE RESERVATION & SEATING MAP ================= -->
+    <section id="tab-booking" class="tab-section hidden animate-fadeIn">
+      <div class="max-w-6xl mx-auto px-4 py-8">
+        
+        <div class="text-center mb-10">
+          <span class="text-amber-500 text-xs font-semibold uppercase tracking-widest">Exclusive Venue Booking</span>
+          <h2 class="text-4xl font-serif font-bold text-stone-100 mt-1">Secure Your Sanctuary</h2>
+          <p class="text-stone-400 text-sm max-w-xl mx-auto mt-2">Pure vegetarian hospitality elevated to grand theater. Reserve your table below for a truly unforgettable Delhi afternoon or night.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Panel: Form -->
+          <div class="lg:col-span-5 bg-stone-900 border border-stone-800 rounded-3xl p-6 md:p-8">
+            <h3 class="font-serif font-bold text-xl text-stone-100 mb-6 flex items-center gap-2">
+              <span>📅</span> Reservation Dossier
+            </h3>
+
+            <!-- Registration Input Form -->
+            <div id="booking-form-wrapper">
+              <form onsubmit="handleReservationSubmit(event)" class="space-y-4 text-sm">
+                <div>
+                  <label class="block text-stone-400 font-medium mb-1">Your Full Name</label>
+                  <input type="text" id="booking-name" required placeholder="e.g., Vikram Aditya Roy" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none">
+                </div>
+
+                <div>
+                  <label class="block text-stone-400 font-medium mb-1">Contact Number (WhatsApp Enabled)</label>
+                  <input type="tel" id="booking-phone" required placeholder="e.g., +91 98765 43210" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-400 font-medium mb-1">Guests</label>
+                    <select id="booking-guests" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none font-semibold">
+                      <option value="1">1 Guest</option>
+                      <option value="2" selected>2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                      <option value="8">8 Guests</option>
+                      <option value="10+">10+ Guests</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-stone-400 font-medium mb-1">Desired Space</label>
+                    <select id="booking-space" onchange="updateSpatialLayout()" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none font-semibold text-xs">
+                      <option value="The Qutub Overlook Terrace" selected>The Qutub Overlook Terrace</option>
+                      <option value="The Golden Vault">The Golden Vault</option>
+                      <option value="The Mughal Glasshouse">The Mughal Glasshouse</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-400 font-medium mb-1">Date</label>
+                    <input type="date" id="booking-date" value="2026-07-09" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none">
+                  </div>
+
+                  <div>
+                    <label class="block text-stone-400 font-medium mb-1">Dining Hour</label>
+                    <select id="booking-time" class="w-full bg-stone-950 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-3 text-stone-100 focus:outline-none font-semibold">
+                      <option value="12:30">12:30 Hrs</option>
+                      <option value="13:30">13:30 Hrs</option>
+                      <option value="19:00">19:00 Hrs</option>
+                      <option value="20:00" selected>20:00 Hrs</option>
+                      <option value="21:30">21:30 Hrs</option>
+                      <option value="22:30">22:30 Hrs</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-black py-4 rounded-xl text-xs uppercase tracking-widest transition-all mt-4">Request Royal Table Reserve ⚜️</button>
+              </form>
+            </div>
+
+            <!-- Confirmation Message (Hidden initially) -->
+            <div id="booking-confirmation-wrapper" class="text-center py-10 space-y-4 hidden">
+              <div class="w-16 h-16 bg-emerald-950 border border-emerald-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">✓</div>
+              <h4 class="text-2xl font-serif font-bold text-emerald-400">Reservation Confirmed!</h4>
+              <p class="text-stone-300 text-sm leading-relaxed">
+                Pranam, <span id="conf-name" class="text-amber-400 font-semibold"></span>. Your table in <span id="conf-space" class="text-amber-400 font-semibold"></span> has been locked for <span id="conf-guests" class="text-amber-400 font-semibold"></span> on <span id="conf-date" class="text-amber-400"></span> at <span id="conf-time" class="text-amber-400"></span>.
+              </p>
+              <p class="text-xs text-stone-500 italic mt-6">A high-priority text reservation card has been dispatched to your provided contact number.</p>
+              <button onclick="resetBookingForm()" class="bg-stone-800 text-stone-100 px-6 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider hover:bg-stone-700 transition-all mt-4">Book Another Table</button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Interactive Seating -->
+          <div class="lg:col-span-7 bg-stone-900 border border-stone-800 rounded-3xl p-6 md:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-serif font-bold text-lg text-stone-100">Live Spatial Layout</h4>
+              <span class="text-xs text-stone-400 uppercase tracking-widest">Select an exact table position</span>
+            </div>
+
+            <p class="text-stone-400 text-xs mb-6">Currently viewing: <span id="current-space-text" class="text-amber-400 font-semibold">The Qutub Overlook Terrace</span>. Gold icons represent premium tables.</p>
+
+            <!-- Seating Map Grid -->
+            <div class="bg-stone-950 rounded-2xl p-6 border border-stone-800 min-h-[350px] flex flex-col justify-between">
+              
+              <!-- Map Header Landmark banner -->
+              <div class="w-full h-8 bg-gradient-to-r from-amber-950/40 via-amber-900/10 to-amber-950/40 border border-amber-500/20 rounded-lg flex items-center justify-center mb-10">
+                <span id="spatial-landmark-title" class="text-[10px] text-amber-400 uppercase tracking-widest font-black">🌅 Overlooking Monument Vista</span>
+              </div>
+
+              <!-- Table interactive grid -->
+              <div class="grid grid-cols-4 gap-6 justify-center" id="seating-grid">
+                <!-- Dynamically loaded grid of tables -->
+              </div>
+
+              <!-- Legend indicator list -->
+              <div class="flex justify-center gap-6 mt-10 text-[10px] text-stone-400 uppercase tracking-widest font-bold">
+                <span class="flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-stone-900 border border-stone-800 rounded-full inline-block"></span> Standard Table
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-emerald-950 border border-amber-500/30 rounded-full inline-block"></span> Royal Vault Booth
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-amber-400 rounded-full inline-block"></span> Selected Seating
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-stone-950 border-t border-amber-950/40 pt-16 pb-12 px-4 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <div class="space-y-4">
+        <h4 class="font-serif font-black text-xl text-amber-400 tracking-widest">HOWOYAKEI</h4>
+        <p class="text-stone-400 text-xs leading-relaxed">
+          New Delhi's premium, fine-dining botanical sanctuary serving 100% pure-vegetarian and eggless global delicacies across an interactive 80-page catalogue.
+        </p>
+        <p class="text-stone-500 text-[11px] font-mono">Designed for luxury • Serving Pure Joy</p>
+      </div>
+
+      <div>
+        <h5 class="text-stone-300 font-bold text-sm uppercase tracking-widest mb-4">Cuisines Catalog</h5>
+        <ul class="space-y-2 text-xs text-stone-400">
+          <li>🇮🇳 Indian Cuisine (40 Interactive Pages)</li>
+          <li>🇮🇹 Italian Cuisine (10 Interactive Pages)</li>
+          <li>🇨🇳 Chinese Cuisine (10 Interactive Pages)</li>
+          <li>🇪🇸 Spanish Cuisine (10 Interactive Pages)</li>
+          <li>🇲🇽 Mexican Cuisine (10 Interactive Pages)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-stone-300 font-bold text-sm uppercase tracking-widest mb-4">Our Locations</h5>
+        <p class="text-xs text-stone-400 leading-relaxed">
+          📍 Royal Pavilion Block, Vasant Kunj, New Delhi, India<br>
+          📍 Qutub Institutional Rise, Mehrauli, New Delhi, India
+        </p>
+        <p class="text-xs text-stone-400 mt-4">
+          ✉️ concierge@howoyakei.in<br>
+          📞 +91 11 4893 2100
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-stone-300 font-bold text-sm uppercase tracking-widest mb-4">Pure Veg Seal</h5>
+        <div class="p-4 bg-stone-900 border border-stone-800 rounded-xl text-center">
+          <span class="text-3xl block mb-2">🟢</span>
+          <p class="text-[10px] text-stone-400 uppercase tracking-widest font-black">100% Pure Vegetarian</p>
+          <p class="text-[9px] text-stone-500 mt-1">
+            Kitchen strictly processed without egg, fish, or poultry products. All dairy ingredients sourced ethically from organic local farms.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto border-t border-stone-900 mt-12 pt-8 text-center text-xs text-stone-500 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>© 2026 Howoyakei Restaurant Group Private Limited. All Sovereign Rights Reserved.</p>
+      <div class="flex gap-4">
+        <span class="hover:text-amber-400 cursor-pointer">Privacy Policy</span>
+        <span>•</span>
+        <span class="hover:text-amber-400 cursor-pointer">Luxury Catering</span>
+        <span>•</span>
+        <span class="hover:text-amber-400 cursor-pointer">Chef's Table Booking</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT STATE & INTERACTIONS ================= -->
+  <script>
+    // -------------------------------------------------------------
+    // DATA DECLARATIONS (Synchronized with App.jsx specifications)
+    // -------------------------------------------------------------
+    const CUISINES = {
+      indian: {
+        name: "Indian",
+        totalPages: 40,
+        color: "amber",
+        tagline: "A Royal Passage through the Spice Routes of Hindostan",
+        pageThemes: [
+          { title: "Royal Welcoming Elixirs", category: "Beverages" },
+          { title: "Nectars of the Mughal Court", category: "Beverages" },
+          { title: "Shorbat-e-Khaas (Artisanal Soups)", category: "Soups" },
+          { title: "Purani Dilli ke Golgappe (Street Royalty)", category: "Chaat" },
+          { title: "Chandni Chowk Ki Chaat Gali", category: "Chaat" },
+          { title: "Banarasi Tamatar Chaat & Crispy Palak", category: "Chaat" },
+          { title: "Lucknowi Basket Chaat Masterpieces", category: "Chaat" },
+          { title: "Tandoori Paneer Khazana (Clay Oven)", category: "Appetizers" },
+          { title: "Sizzling Charcoal Seekh & Kebabs", category: "Appetizers" },
+          { title: "Fragrant Malai Broccolis & Mushrooms", category: "Appetizers" },
+          { title: "Signature Lucknowi Veg Galouti", category: "Appetizers" },
+          { title: "Crispy Beetroot & Cashew Cutlets", category: "Appetizers" },
+          { title: "Amritsari Kulcha Corner (Clay-Fired)", category: "Breads" },
+          { title: "Artisanal Naan & Laccha Roti Baskets", category: "Breads" },
+          { title: "Stuffed Pudina & Chilli Paranthas", category: "Breads" },
+          { title: "Shahi Paneer Butter Masala (The Icon)", category: "Mains" },
+          { title: "Gold-Leaf Dal Bukhara (Simmered 24 Hrs)", category: "Mains" },
+          { title: "Dum Pukht Awadhi Biryani (Saffron-Laced)", category: "Mains" },
+          { title: "Rajasthani Gatte ki Sabzi (Royal Heritage)", category: "Mains" },
+          { title: "Kashmiri Dum Aloo (Fennel-Infused)", category: "Mains" },
+          { title: "Hyderabadi Bagara Baingan (Sesame Gravy)", category: "Mains" },
+          { title: "Banarasi Kofta Curry (Prune-Stuffed)", category: "Mains" },
+          { title: "Gujarati Ringan Ravaiya (Aubergine Treat)", category: "Mains" },
+          { title: "Goan Coconut Curries (Coastal Harmony)", category: "Mains" },
+          { title: "South Indian Idli-Vada Platter", category: "South Indian" },
+          { title: "Crispy Rava Masala Dosas", category: "South Indian" },
+          { title: "Chettinad Mushroom & Asparagus Roast", category: "South Indian" },
+          { title: "Malabar Parotta & Vegetable Kurma", category: "South Indian" },
+          { title: "Clay-Oven Roasted Appams with Stew", category: "South Indian" },
+          { title: "Indo-Tibetan Steamed Truffle Momos", category: "Indo-Chinese" },
+          { title: "Himalayan Thukpa & Spicy Noodle Broths", category: "Indo-Chinese" },
+          { title: "Street-Style Veg Hakka Chowmein", category: "Indo-Chinese" },
+          { title: "Chilli Paneer Wet & Dry Classics", category: "Indo-Chinese" },
+          { title: "Schezwan Fried Rice Bowls", category: "Indo-Chinese" },
+          { title: "Gujarati Kadhi & Steamed Dhokla Chaat", category: "Heritage" },
+          { title: "Paneer Lababdar & Mirch Baingan", category: "Mains" },
+          { title: "Kashmiri Methi Chaman & Lotus Roots", category: "Mains" },
+          { title: "Kulfi Falooda & Saffron Rabri Towers", category: "Desserts" },
+          { title: "Saffron Rasmalai Symphony", category: "Desserts" },
+          { title: "Warm Moong Dal Halwa & Royal Paan", category: "Desserts" }
+        ]
+      },
+      italian: {
+        name: "Italian",
+        totalPages: 10,
+        color: "emerald",
+        tagline: "Rustic Elegance & Sun-Kissed Tuscan Treasures",
+        pageThemes: [
+          { title: "Antipasti & Baked Herb Garlices", category: "Antipasti" },
+          { title: "Caprese Salad & Zuppa di Pomodoro", category: "Soups & Salads" },
+          { title: "Artisanal Tuscan Bruschetta Boards", category: "Antipasti" },
+          { title: "Wood-Fired Margherita & Truffle Pizzas", category: "Pizzas" },
+          { title: "Quattro Formaggi & Fig Gorgonzola", category: "Pizzas" },
+          { title: "Fresh Hand-Rolled Fettuccine Alfredo", category: "Pastas" },
+          { title: "Artisanal Pesto Genovese Penne", category: "Pastas" },
+          { title: "Wild Mushroom & Golden Saffron Risotto", category: "Risottos" },
+          { title: "Fluffy Gnocchi Sorrento & Spinaci", category: "Mains" },
+          { title: "Classic Espresso Tiramisu & Panna Cotta", category: "Desserts" }
+        ]
+      },
+      chinese: {
+        name: "Chinese",
+        totalPages: 10,
+        color: "red",
+        tagline: "Sichuan Fire & Delicate Cantonese Harmony",
+        pageThemes: [
+          { title: "Crystal Hand-Folded Veg Dim Sums", category: "Dim Sum" },
+          { title: "Steamed Shiitake & Truffle Bao", category: "Dim Sum" },
+          { title: "Hot & Sour Tofu & Bamboo Shoot Broth", category: "Soups" },
+          { title: "Crispy Golden Spring Rolls & Wontons", category: "Starters" },
+          { title: "Sizzling Claypot Sichuan Tofu", category: "Mains" },
+          { title: "Wok-Fried Dan Dan Noodles (Spicy)", category: "Noodles" },
+          { title: "Golden Garlic Aubergine Claypot", category: "Mains" },
+          { title: "Cantonese Jasmine Fried Rice", category: "Rice" },
+          { title: "Crispy Honey Chilli Potatoes & Sesame", category: "Starters" },
+          { title: "Sweet Lotus Seed Buns & Jasmine Tea", category: "Desserts" }
+        ]
+      },
+      spanish: {
+        name: "Spanish",
+        totalPages: 10,
+        color: "amber",
+        tagline: "Vibrant Tapas & Wood-Fired Saffron Paellas",
+        pageThemes: [
+          { title: "Pan con Tomate & Marinated Olives", category: "Tapas" },
+          { title: "Patatas Bravas & Smoky Aioli", category: "Tapas" },
+          { title: "Grand Vegetarian Saffron Paella", category: "Mains" },
+          { title: "Charred Asparagus & Nutty Romesco", category: "Tapas" },
+          { title: "Creamy Wild Spinach & Pine Nut Croquetas", category: "Tapas" },
+          { title: "Garlic-Infused Sautéed Forest Mushrooms", category: "Tapas" },
+          { title: "Chilled Gazpacho Andaluz Classic", category: "Soups" },
+          { title: "Tortilla de Patatas (Eggless Spanish Delight)", category: "Mains" },
+          { title: "Golden Crispy Churros & Dark Chocolate", category: "Desserts" },
+          { title: "Crema Catalana & Ruby Saffron Mocktails", category: "Desserts" }
+        ]
+      },
+      mexican: {
+        name: "Mexican",
+        totalPages: 10,
+        color: "orange",
+        tagline: "Fiesta of Smoky Chillies, Lime & Earthy Corn",
+        pageThemes: [
+          { title: "Tableside Hand-Mashed Guacamole Bar", category: "Starters" },
+          { title: "Charred Corn Quesadillas & Queso", category: "Starters" },
+          { title: "Chipotle Spiced Crispy Tortilla Soup", category: "Soups" },
+          { title: "Loaded Fiesta Nachos & Pico de Gallo", category: "Starters" },
+          { title: "Smoky Pulled Jackfruit Carnitas Tacos", category: "Tacos" },
+          { title: "Charred Elote Bowls with Herb Crema", category: "Starters" },
+          { title: "Sizzling Flame-Grilled Veggie Fajitas", category: "Mains" },
+          { title: "Three-Bean Enchiladas Verdes", category: "Mains" },
+          { title: "Golden Crispy Chimichangas & Salsa", category: "Mains" },
+          { title: "Vanilla Tres Leches & Spiced Horchata", category: "Desserts" }
+        ]
+      }
+    };
+
+    // -------------------------------------------------------------
+    // GENERATOR PATTERN FOR COMPREHENSIVE MENU
+    // -------------------------------------------------------------
+    function generatePageItems(cuisineKey, pageIndex, pageTitle) {
+      const prices = [550, 650, 750, 850, 950];
+      const items = [];
+      const baseDishes = {
+        indian: [
+          { name: "Howoyakei Signature Saffron {Base}", desc: "A masterclass of pure Himalayan saffron, delicate cottage cheese cubes, and crushed hand-picked nuts simmered in a velvet cream gravy.", icon: "🍲" },
+          { name: "Charcoal Smoked Imperial {Base}", desc: "Infused with organic hickory wood smoke, spiced with Delhi-6 heirloom spices, and finished with organic clarified butter.", icon: "🔥" },
+          { name: "Truffle-Laced {Base} Symphony", desc: "A luxury fusion featuring black truffle shavings, slow-simmered farm ingredients, and a touch of gold leaf gilding.", icon: "✨" },
+          { name: "Heritage {Base} of the Raj", desc: "Crafted from a 100-year-old secret recipe sourced from the royal kitchens of Awadh, mild yet intensely aromatic.", icon: "👑" }
+        ],
+        italian: [
+          { name: "Artisanal Hand-Stretched {Base}", desc: "A slow-fermented 48-hour sourdough base layered with sweet San Marzano tomatoes, fresh house-made vegan mozzarella, and basil.", icon: "🍕" },
+          { name: "Tuscan Sun {Base}", desc: "Celebrating sun-ripened olives, slow-roasted vine tomatoes, and extra virgin cold-pressed olive oil.", icon: "☀️" },
+          { name: "Creamy Parmigiana Style {Base}", desc: "Sautéed with local micro-greens, aged parmesan alternative, and shaved summer truffles.", icon: "🧀" }
+        ],
+        chinese: [
+          { name: "Double-Glazed Sichuan {Base}", desc: "Fired in a traditional cast-iron wok with dynamic Sichuan peppercorns, bird's eye chillies, and green scallion glaze.", icon: "🌶️" },
+          { name: "Fragrant Steamed {Base}", desc: "Wrapped gently in hand-rolled wheat skins and steamed over organic bamboo pine needles for earthy fragrance.", icon: "🥟" },
+          { name: "Five-Spice Imperial {Base}", desc: "Bathed in a rich complex reduction of star anise, cinnamon, clove, fennel, and Sichuan pepper.", icon: "🥢" }
+        ],
+        spanish: [
+          { name: "Earthy Romesco {Base}", desc: "Infused with roasted red peppers, toasted almonds, garlic, and a splash of vintage sherry vinegar.", icon: "🥘" },
+          { name: "Crispy Gold {Base} Tapas", desc: "Lightly tossed in premium cold-pressed olive oil, sprinkled with sea salt flakes and smoked paprika.", icon: "🇪🇸" },
+          { name: "Saffron-Simmered {Base}", desc: "Cooked to perfection in a shallow iron pan, absorbing the rich aromatic broth of pure Spanish saffron threads.", icon: "🌾" }
+        ],
+        mexican: [
+          { name: "Sizzling Chipotle {Base}", desc: "Marinated in a rich adobo pepper paste, grilled over open mesquite flames, and served with dynamic fresh lime juice.", icon: "🌮" },
+          { name: "Charred Cilantro-Lime {Base}", desc: "Tossed with organic sweet corn, fresh hand-picked coriander, and creamy cotija-style cheese crumb.", icon: "🌽" },
+          { name: "Cacao-Infused {Base} Mole", desc: "A complex artisan sauce containing 21 secret ingredients, including roasted chillies and dark Mexican cacao chocolate.", icon: "🍫" }
+        ]
+      };
+
+      const pool = baseDishes[cuisineKey] || baseDishes.indian;
+      const keywords = pageTitle.split(" ");
+      const coreNoun = keywords[keywords.length - 2] || keywords[keywords.length - 1] || "Delight";
+
+      for (let i = 0; i < 3; i++) {
+        const template = pool[i % pool.length];
+        const finalName = template.name.replace("{Base}", coreNoun);
+        const finalDesc = template.desc.replace("{Base}", coreNoun.toLowerCase());
+        const isSpicy = pageTitle.toLowerCase().includes("chilli") || pageTitle.toLowerCase().includes("sichuan") || i === 1;
+        const isGlutenFree = i !== 0;
+        const isNutFree = i !== 2;
+
+        items.push({
+          id: `${cuisineKey}-p${pageIndex}-i${i}`,
+          name: finalName,
+          desc: finalDesc,
+          price: prices[(pageIndex + i) % prices.length],
+          icon: template.icon,
+          tags: {
+            spicy: isSpicy,
+            gf: isGlutenFree,
+            nf: isNutFree,
+            signature: i === 0
+          }
+        });
+      }
+      return items;
+    }
+
+    // Build central data store registry for search operations
+    let fullMenuRegistry = {};
+    Object.keys(CUISINES).forEach((cuisineKey) => {
+      fullMenuRegistry[cuisineKey] = [];
+      const config = CUISINES[cuisineKey];
+      for (let p = 1; p <= config.totalPages; p++) {
+        const theme = config.pageThemes[(p - 1) % config.pageThemes.length];
+        fullMenuRegistry[cuisineKey].push({
+          pageNumber: p,
+          title: theme.title,
+          category: theme.category,
+          items: generatePageItems(cuisineKey, p, theme.title)
+        });
+      }
+    });
+
+    // -------------------------------------------------------------
+    // CONTROLLERS & CORE STATE MODEL
+    // -------------------------------------------------------------
+    let currentTab = "home";
+    let selectedCuisine = "indian";
+    let currentMenuPage = 1;
+
+    // Toast Alert
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toast-message");
+      text.innerText = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3500);
+    }
+
+    // Tab switcher
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("bg-amber-500", "text-stone-950", "font-semibold", "shadow-md");
+        btn.classList.add("text-stone-400", "font-medium");
+      });
+
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      activeBtn.classList.remove("text-stone-400", "font-medium");
+      activeBtn.classList.add("bg-amber-500", "text-stone-950", "font-semibold", "shadow-md");
+
+      currentTab = tabId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------
+    // INTERACTIVE FLAVOR MATCHMAKER SETUP
+    // -------------------------------------------------------------
+    let matchmakerStep = 0;
+    let matchmakerAnswers = { mood: "", spice: "", weather: "" };
+
+    function renderMatchmaker() {
+      const container = document.getElementById("matchmaker-panel");
+      if (matchmakerStep === 0) {
+        container.innerHTML = `
+          <div class="space-y-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-amber-400">Step 1: Select Your Current Vibe</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              ${["Relaxed & Cozy", "Celebrating", "High-Energy Fusion", "Light & Fresh"].map(mood => `
+                <button onclick="setMatchmakerAnswer('mood', '${mood}', 1)" class="p-4 rounded-xl border border-stone-800 hover:border-amber-500/60 bg-stone-900/50 hover:bg-stone-900 text-center transition-all text-sm font-medium">
+                  ${mood}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (matchmakerStep === 1) {
+        container.innerHTML = `
+          <div class="space-y-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-amber-400">Step 2: Spiciness Tolerance</p>
+            <div class="grid grid-cols-3 gap-4">
+              ${["Mild & Delicate", "Medium & Aromatic", "Royal Fire (Spicy)"].map(sp => `
+                <button onclick="setMatchmakerAnswer('spice', '${sp}', 2)" class="p-4 rounded-xl border border-stone-800 hover:border-amber-500/60 bg-stone-900/50 hover:bg-stone-900 text-center transition-all text-sm font-medium">
+                  ${sp}
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="changeMatchmakerStep(0)" class="text-xs text-stone-400 hover:text-stone-100 underline mt-4 block">Back to Vibe</button>
+          </div>
+        `;
+      } else if (matchmakerStep === 2) {
+        container.innerHTML = `
+          <div class="space-y-6">
+            <p class="text-sm font-semibold uppercase tracking-widest text-amber-400">Step 3: Outside Delhi Climate</p>
+            <div class="grid grid-cols-3 gap-4">
+              ${["Sultry Delhi Summer", "Crisp Capital Winter", "Mughal-style Monsoon"].map(wea => `
+                <button onclick="setMatchmakerAnswer('weather', '${wea}', 3)" class="p-4 rounded-xl border border-stone-800 hover:border-amber-500/60 bg-stone-900/50 hover:bg-stone-900 text-center transition-all text-sm font-medium">
+                  ${wea}
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="changeMatchmakerStep(1)" class="text-xs text-stone-400 hover:text-stone-100 underline mt-4 block">Back to Spiciness</button>
+          </div>
+        `;
+      } else if (matchmakerStep === 3) {
+        // Compute recommendation
+        let cuisine = "indian";
+        let targetPage = 16; // Shahi Paneer Page index 15 (Page 16)
+        let drinkName = "Saffron Shahi Elixir";
+        let mainName = "Howoyakei Signature Saffron Paneer Butter Masala";
+        let dessertName = "Saffron Rasmalai Symphony";
+
+        if (matchmakerAnswers.mood === "High-Energy Fusion") {
+          cuisine = "mexican";
+          targetPage = 5;
+          drinkName = "Smoked Chili Hibiscus Elixir";
+          mainName = "Smoky Pulled Jackfruit Carnitas Tacos";
+          dessertName = "Vanilla Tres Leches & Spiced Horchata";
+        } else if (matchmakerAnswers.mood === "Light & Fresh") {
+          cuisine = "italian";
+          targetPage = 2;
+          drinkName = "Florentine Rosemary Tonic";
+          mainName = "Caprese Salad with House Vegan Mozzarella";
+          dessertName = "Classic Espresso Tiramisu";
+        } else if (matchmakerAnswers.mood === "Celebrating") {
+          cuisine = "chinese";
+          targetPage = 1;
+          drinkName = "Sparkling Jasmine Rose Elixir";
+          mainName = "Crystal Hand-Folded Veg Dim Sums";
+          dessertName = "Sweet Lotus Seed Buns";
+        }
+
+        container.innerHTML = `
+          <div class="space-y-6 animate-fadeIn">
+            <div class="flex items-center justify-between border-b border-stone-800 pb-4">
+              <h4 class="font-serif font-bold text-xl text-amber-400">Your Tailored Tasting Journey</h4>
+              <span class="text-xs bg-amber-900/50 text-amber-300 px-3 py-1 rounded-full font-mono border border-amber-800">
+                Cuisine: ${CUISINES[cuisine].name} (Page ${targetPage})
+              </span>
+            </div>
+            <p class="text-xs italic text-stone-400">To match your ${matchmakerAnswers.mood.toLowerCase()} mood, craving for ${matchmakerAnswers.spice.toLowerCase()} flavors during New Delhi's beautiful ${matchmakerAnswers.weather.toLowerCase()} season.</p>
+            
+            <div class="grid md:grid-cols-3 gap-4 mt-4">
+              <div class="bg-stone-900 p-4 rounded-xl border border-stone-800">
+                <span class="text-xs text-stone-400 uppercase tracking-widest block mb-1">To Commence</span>
+                <p class="font-bold text-amber-100">${drinkName}</p>
+                <p class="text-xs text-stone-400 mt-2">Crafted and shaken live by our expert mixologists.</p>
+              </div>
+              <div class="bg-stone-900 p-4 rounded-xl border border-amber-500/30">
+                <span class="text-xs text-amber-400 uppercase tracking-widest block mb-1">The Piece de Resistance</span>
+                <p class="font-bold text-amber-100">${mainName}</p>
+                <p class="text-xs text-stone-400 mt-2">Signature house-invented 100% vegetarian culinary recipe.</p>
+              </div>
+              <div class="bg-stone-900 p-4 rounded-xl border border-stone-800">
+                <span class="text-xs text-stone-400 uppercase tracking-widest block mb-1">The Sweet Finale</span>
+                <p class="font-bold text-amber-100">${dessertName}</p>
+                <p class="text-xs text-stone-400 mt-2">A majestic luxury sweet crafted with natural sweeteners.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+              <button onclick="goToRecommendedPage('${cuisine}', ${targetPage})" class="bg-amber-500 text-stone-950 font-bold px-6 py-3 rounded-lg text-xs hover:bg-amber-400 transition-all uppercase tracking-wider">
+                Flip Directly to This Page 📖
+              </button>
+              <button onclick="resetMatchmaker()" class="bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 font-medium px-6 py-3 rounded-lg text-xs transition-all uppercase tracking-wider">
+                Test Another Vibe 🔄
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function setMatchmakerAnswer(field, val, nextStep) {
+      matchmakerAnswers[field] = val;
+      matchmakerStep = nextStep;
+      renderMatchmaker();
+    }
+
+    function changeMatchmakerStep(step) {
+      matchmakerStep = step;
+      renderMatchmaker();
+    }
+
+    function resetMatchmaker() {
+      matchmakerStep = 0;
+      matchmakerAnswers = { mood: "", spice: "", weather: "" };
+      renderMatchmaker();
+    }
+
+    function goToRecommendedPage(cuisineKey, page) {
+      selectedCuisine = cuisineKey;
+      currentMenuPage = page;
+      switchTab("menu");
+      initMenuPageSelection();
+      renderMenuBook();
+      showToast(`Opened ${CUISINES[cuisineKey].name} catalog on Page ${page}`);
+    }
+
+    // -------------------------------------------------------------
+    // MASSIVE MENU DISPLAY CONTROLLER
+    // -------------------------------------------------------------
+    function initMenuPageSelection() {
+      const select = document.getElementById("page-jump-select");
+      select.innerHTML = "";
+      const total = CUISINES[selectedCuisine].totalPages;
+      for (let p = 1; p <= total; p++) {
+        const theme = CUISINES[selectedCuisine].pageThemes[(p - 1) % CUISINES[selectedCuisine].pageThemes.length];
+        const option = document.createElement("option");
+        option.value = p;
+        option.innerText = `Page ${p} - ${theme.title.slice(0, 26)}...`;
+        select.appendChild(option);
+      }
+      select.value = currentMenuPage;
+    }
+
+    function renderCuisineSelectors() {
+      const container = document.getElementById("cuisine-selectors");
+      container.innerHTML = "";
+      Object.keys(CUISINES).forEach((key) => {
+        const cuisine = CUISINES[key];
+        const isSelected = selectedCuisine === key;
+        const icon = key === "indian" ? "🇮🇳" : key === "italian" ? "🇮🇹" : key === "chinese" ? "🇨🇳" : key === "spanish" ? "🇪🇸" : "🇲🇽";
+        const btnClass = isSelected 
+          ? "bg-amber-500 text-stone-950 shadow-lg font-bold" 
+          : "text-stone-400 hover:text-stone-200 hover:bg-stone-800/80";
+
+        container.innerHTML += `
+          <button onclick="selectCuisine('${key}')" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all uppercase tracking-wider ${btnClass}">
+            <span class="text-base">${icon}</span>
+            <span>${cuisine.name}</span>
+            <span class="text-[10px] ml-1.5 px-2 py-0.5 rounded-full ${isSelected ? "bg-stone-950/20 text-stone-950" : "bg-stone-800 text-stone-400"}">${cuisine.totalPages} Pgs</span>
+          </button>
+        `;
+      });
+    }
+
+    function selectCuisine(cuisineKey) {
+      selectedCuisine = cuisineKey;
+      currentMenuPage = 1;
+      clearMenuSearch();
+      renderCuisineSelectors();
+      initMenuPageSelection();
+      renderMenuBook();
+    }
+
+    function renderMenuBook() {
+      const pageData = fullMenuRegistry[selectedCuisine][currentMenuPage - 1];
+      if (!pageData) return;
+
+      // Update indicators
+      document.getElementById("menu-volume-title").innerText = `Volume: ${CUISINES[selectedCuisine].name} Cuisine`;
+      document.getElementById("page-indicator-label").innerText = `Page ${currentMenuPage} of ${CUISINES[selectedCuisine].totalPages}`;
+      document.getElementById("page-title").innerText = pageData.title;
+      document.getElementById("page-category").innerText = `Section: ${pageData.category}`;
+      document.getElementById("cuisine-tagline").innerText = `"${CUISINES[selectedCuisine].tagline}"`;
+      
+      const themeIconMap = { indian: "📿", italian: "🍋", chinese: "🐉", spanish: "🍷", mexican: "🌵" };
+      document.getElementById("cuisine-theme-icon").innerText = themeIconMap[selectedCuisine];
+
+      const itemsListContainer = document.getElementById("menu-items-list");
+      itemsListContainer.innerHTML = "";
+
+      pageData.items.forEach((dish) => {
+        let tagsHtml = "";
+        if (dish.tags.signature) tagsHtml += `<span class="bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Signature ★</span>`;
+        if (dish.tags.spicy) tagsHtml += `<span class="bg-red-100 border border-red-200 text-red-700 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">🌶️ Hot</span>`;
+        if (dish.tags.gf) tagsHtml += `<span class="bg-emerald-50 text-emerald-800 text-[9px] font-bold px-1.5 py-0.5 rounded border border-emerald-200 font-mono uppercase">GF</span>`;
+
+        itemsListContainer.innerHTML += `
+          <div class="group border-b border-stone-200/80 pb-4 last:border-b-0 last:pb-0">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="text-2xl pt-1">${dish.icon}</span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h5 class="font-serif font-black text-xl text-stone-900 tracking-wide group-hover:text-emerald-900 transition-colors">${dish.name}</h5>
+                    ${tagsHtml}
+                  </div>
+                  <p class="text-stone-600 text-sm leading-relaxed mt-1.5 pr-4">${dish.desc}</p>
+                </div>
+              </div>
+              <div class="text-right flex flex-col items-end">
+                <span class="font-serif font-black text-xl text-stone-900">₹${dish.price}</span>
+                <button onclick="selectDishToPlatter('${dish.name}')" class="text-[10px] text-stone-500 hover:text-emerald-800 hover:underline mt-2 tracking-widest uppercase font-semibold block">✓ Selection</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Update jump select state
+      document.getElementById("page-jump-select").value = currentMenuPage;
+
+      // Handle button states
+      document.getElementById("prev-page-btn").disabled = currentMenuPage === 1;
+      document.getElementById("prev-page-btn").style.opacity = currentMenuPage === 1 ? "0.4" : "1";
+      
+      const totalPages = CUISINES[selectedCuisine].totalPages;
+      document.getElementById("next-page-btn").disabled = currentMenuPage === totalPages;
+      document.getElementById("next-page-btn").style.opacity = currentMenuPage === totalPages ? "0.4" : "1";
+    }
+
+    function selectDishToPlatter(name) {
+      showToast(`"${name}" selected! You can savor this in our exclusive dining rooms.`);
+    }
+
+    function prevMenuPage() {
+      if (currentMenuPage > 1) {
+        currentMenuPage--;
+        renderMenuBook();
+      }
+    }
+
+    function nextMenuPage() {
+      const totalPages = CUISINES[selectedCuisine].totalPages;
+      if (currentMenuPage < totalPages) {
+        currentMenuPage++;
+        renderMenuBook();
+      }
+    }
+
+    function jumpToMenuPage(page) {
+      currentMenuPage = parseInt(page);
+      renderMenuBook();
+    }
+
+    // -------------------------------------------------------------
+    // INSTANT SEARCH CONTROLLER
+    // -------------------------------------------------------------
+    function handleMenuSearch() {
+      const query = document.getElementById("menu-search").value.trim().toLowerCase();
+      const clearBtn = document.getElementById("search-clear-btn");
+      const bookPanel = document.getElementById("menu-book-panel");
+      const resultsPanel = document.getElementById("search-results-panel");
+      const resultsGrid = document.getElementById("search-results-grid");
+
+      if (!query) {
+        clearMenuSearch();
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      bookPanel.classList.add("hidden");
+      resultsPanel.classList.remove("hidden");
+
+      let matches = [];
+      Object.keys(fullMenuRegistry).forEach((cuisineKey) => {
+        fullMenuRegistry[cuisineKey].forEach((page) => {
+          page.items.forEach((item) => {
+            if (
+              item.name.toLowerCase().includes(query) ||
+              item.desc.toLowerCase().includes(query) ||
+              page.title.toLowerCase().includes(query)
+            ) {
+              matches.push({
+                cuisine: CUISINES[cuisineKey].name,
+                cuisineKey,
+                pageNumber: page.pageNumber,
+                pageTitle: page.title,
+                item
+              });
+            }
+          });
+        });
+      });
+
+      document.getElementById("search-results-title").innerText = `Filtered Discoveries (${matches.length} Match${matches.length !== 1 ? 'es' : ''})`;
+      resultsGrid.innerHTML = "";
+
+      if (matches.length === 0) {
+        resultsGrid.innerHTML = `
+          <div class="col-span-full text-center py-16">
+            <p class="text-4xl mb-4">📭</p>
+            <p class="text-stone-300 text-lg font-serif">No dishes matched "${query}"</p>
+            <p class="text-xs text-stone-500 max-w-md mx-auto mt-2">Try searching broader terms like "Paneer", "Saffron", "Truffle", "Tofu", "Churros", "Guacamole", or "Romesco".</p>
+          </div>
+        `;
+        return;
+      }
+
+      matches.forEach((res) => {
+        resultsGrid.innerHTML += `
+          <div onclick="openSearchedDish('${res.cuisineKey}', ${res.pageNumber})" class="group cursor-pointer bg-stone-900 border border-stone-800 rounded-2xl p-6 hover:border-amber-500/50 transition-all transform hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold text-amber-500 bg-amber-950/40 border border-amber-900 px-3 py-1 rounded-full uppercase tracking-wider">${res.cuisine} • Pg ${res.pageNumber}</span>
+              <span class="text-stone-500 group-hover:text-amber-400 text-xs">📖 Flip to</span>
+            </div>
+            <p class="text-xs text-stone-400 italic mb-1">${res.pageTitle}</p>
+            <div class="flex items-start gap-3 mt-3">
+              <span class="text-2xl mt-0.5">${res.item.icon}</span>
+              <div>
+                <h4 class="font-serif font-bold text-lg text-stone-100 group-hover:text-amber-300 transition-colors">${res.item.name}</h4>
+                <p class="text-stone-400 text-xs leading-relaxed mt-1 line-clamp-2">${res.item.desc}</p>
+                <p class="text-amber-400 font-bold font-mono text-sm mt-3">₹${res.item.price}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function clearMenuSearch() {
+      document.getElementById("menu-search").value = "";
+      document.getElementById("search-clear-btn").classList.add("hidden");
+      document.getElementById("menu-book-panel").classList.remove("hidden");
+      document.getElementById("search-results-panel").classList.add("hidden");
+    }
+
+    function openSearchedDish(cuisineKey, page) {
+      selectedCuisine = cuisineKey;
+      currentMenuPage = page;
+      clearMenuSearch();
+      renderCuisineSelectors();
+      initMenuPageSelection();
+      renderMenuBook();
+    }
+
+    // -------------------------------------------------------------
+    // THE CULINARY ALCHEMIST (PLATTER BUILDER) SETUP
+    // -------------------------------------------------------------
+    let platterState = {
+      base: null,
+      side1: null,
+      side2: null,
+      sauce: null,
+      dessert: null
+    };
+    let activePlatterSlot = null;
+
+    const alchemistOptions = {
+      base: [
+        { id: "b1", name: "Dum Pukht Saffron Rice", type: "Indian", desc: "Long grain basmati steamed with organic spice pouches", cost: 450 },
+        { id: "b2", name: "Spanish Golden Paella Rice", type: "Spanish", desc: "Rich saffron, tomato, & bell pepper simmered rice", cost: 480 },
+        { id: "b3", name: "Hand-Rolled Garlic Fettuccine", type: "Italian", desc: "Artisanal high-wheat pasta tossed in cold-pressed olive oil", cost: 490 }
+      ],
+      side1: [
+        { id: "s1_1", name: "Paneer Tikka Charcoal Shish", type: "Indian", desc: "Smoky tandoor cottage cheese blocks & capsicum skewers", cost: 350 },
+        { id: "s1_2", name: "Patatas Bravas & Chili Aioli", type: "Spanish", desc: "Crispy golden fried potato cubes with smoked paprika drizzle", cost: 320 },
+        { id: "s1_3", name: "Sichuan Crispy Tofu Glaze", type: "Chinese", desc: "Tender bean curd wok-fried with vibrant chillies & spring onions", cost: 340 }
+      ],
+      side2: [
+        { id: "s2_1", name: "Steamed Truffle Shiitake Bao", type: "Chinese", desc: "Fluffy steamed bun with gourmet mushrooms and black truffles", cost: 300 },
+        { id: "s2_2", name: "Tuscan Tomato Bruschetta", type: "Italian", desc: "Crusty sourdough rubbed with garlic, heirloom tomatoes, and herbs", cost: 280 },
+        { id: "s2_3", name: "Tableside Mashed Guacamole", type: "Mexican", desc: "Fresh avocado with lime juice, sea salt, coriander, and jalapenos", cost: 310 }
+      ],
+      sauce: [
+        { id: "sc1", name: "Imperial Makhani Velvet Gravy", type: "Indian", desc: "Rich buttery cashew & plum tomato cream sauce", cost: 100 },
+        { id: "sc2", name: "Smoky Chipotle Salsa Verde", type: "Mexican", desc: "Zesty green tomatillo & roasted jalapeno dip", cost: 90 },
+        { id: "sc3", name: "Artisanal Pesto Genovese", type: "Italian", desc: "Fresh sweet basil, roasted pine nuts, and virgin olive oil", cost: 110 }
+      ],
+      dessert: [
+        { id: "d1", name: "Mini Rasmalai Symphony", type: "Indian", desc: "Condensed milk dumplings topped with pistachios & gold leaf", cost: 250 },
+        { id: "d2", name: "Churros with Dark Chocolate", type: "Spanish", desc: "Golden deep-fried pastry dust with cinnamon sugar", cost: 220 },
+        { id: "d3", name: "Classic Espresso Tiramisu", type: "Italian", desc: "Espresso soaked sponge with sweet cream and cocoa", cost: 270 }
+      ]
+    };
+
+    function renderPlatterSlots() {
+      const container = document.getElementById("platter-slots-container");
+      container.innerHTML = "";
+
+      const slots = [
+        { key: "base", label: "Foundation Base", icon: "🌾" },
+        { key: "side1", label: "Hero Warm Side", icon: "🍢" },
+        { key: "side2", label: "Cold/Crispy Tapas Side", icon: "🌮" },
+        { key: "sauce", label: "Artisanal Reduction Sauce", icon: "🍵" },
+        { key: "dessert", label: "Exquisite Dessert Morsel", icon: "🍨" }
+      ];
+
+      slots.forEach((slot) => {
+        const item = platterState[slot.key];
+        const isActive = activePlatterSlot === slot.key;
+        
+        let slotClass = "border-stone-800 bg-stone-950/30 hover:border-stone-700";
+        if (isActive) {
+          slotClass = "border-amber-400 bg-gradient-to-r from-stone-900 via-amber-950/10 to-stone-900 shadow-lg";
+        } else if (item) {
+          slotClass = "border-emerald-800/80 bg-stone-950/50";
+        }
+
+        container.innerHTML += `
+          <div onclick="selectPlatterSlot('${slot.key}')" class="cursor-pointer rounded-2xl p-4 border-2 transition-all flex items-center justify-between ${slotClass}">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-stone-900 border border-stone-700 flex items-center justify-center text-lg">
+                ${item ? "✨" : slot.icon}
+              </div>
+              <div>
+                <span class="text-[10px] text-stone-500 uppercase tracking-widest block font-medium">${slot.label}</span>
+                <span class="text-sm font-semibold ${item ? "text-amber-100" : "text-stone-400 italic"}">
+                  ${item ? item.name : `Select ${slot.label}...`}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${item ? `<span class="text-xs text-emerald-400 font-bold bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-900">${item.type}</span>` : ""}
+              <span class="text-stone-500 text-xs">${isActive ? "✨ Editing" : "✏️"}</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function selectPlatterSlot(slotKey) {
+      activePlatterSlot = slotKey;
+      document.getElementById("alchemist-empty-state").classList.add("hidden");
+      document.getElementById("alchemist-editor").classList.remove("hidden");
+
+      renderPlatterSlots();
+
+      const selectLabelMap = { base: "Foundation Base", side1: "Hero Warm Side", side2: "Cold/Crispy Tapas Side", sauce: "Artisanal Reduction Sauce", dessert: "Exquisite Dessert Morsel" };
+      document.getElementById("alchemist-selection-title").innerText = `Select your ${selectLabelMap[slotKey]}`;
+
+      const optionsContainer = document.getElementById("alchemist-options-container");
+      optionsContainer.innerHTML = "";
+
+      alchemistOptions[slotKey].forEach((opt) => {
+        const isSelected = platterState[slotKey]?.id === opt.id;
+        const borderClass = isSelected ? "border-emerald-500 bg-emerald-950/20" : "border-stone-800 hover:border-stone-700 bg-stone-950/40 hover:bg-stone-950/80";
+
+        optionsContainer.innerHTML += `
+          <div onclick="chooseAlchemistIngredient('${slotKey}', '${opt.id}')" class="p-4 rounded-2xl border-2 transition-all cursor-pointer ${borderClass}">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-bold text-base text-stone-100">${opt.name}</span>
+                  <span class="bg-stone-800 text-stone-400 text-[10px] font-semibold px-2 py-0.5 rounded uppercase tracking-wider">${opt.type} Heritage</span>
+                </div>
+                <p class="text-stone-400 text-xs leading-relaxed">${opt.desc}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-amber-400 font-mono text-sm">₹${opt.cost}</p>
+                ${isSelected ? `<span class="text-[10px] text-emerald-400 font-bold block mt-1">✓ Selected</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function chooseAlchemistIngredient(slotKey, optionId) {
+      const ingredient = alchemistOptions[slotKey].find(o => o.id === optionId);
+      platterState[slotKey] = ingredient;
+      showToast(`Added ${ingredient.name} as Platter ${slotKey}!`);
+      
+      calculatePlatterStats();
+      selectPlatterSlot(slotKey); // Re-render option lists
+    }
+
+    function closeAlchemistSelection() {
+      activePlatterSlot = null;
+      document.getElementById("alchemist-editor").classList.add("hidden");
+      document.getElementById("alchemist-empty-state").classList.remove("hidden");
+      renderPlatterSlots();
+    }
+
+    function calculatePlatterStats() {
+      let umami = 20;
+      let sweet = 10;
+      let spice = 10;
+      let fresh = 20;
+      let cost = 0;
+
+      if (platterState.base) { umami += 25; spice += 15; cost += platterState.base.cost; }
+      if (platterState.side1) { umami += 20; spice += 25; fresh += 10; cost += platterState.side1.cost; }
+      if (platterState.side2) { umami += 15; sweet += 15; fresh += 15; cost += platterState.side2.cost; }
+      if (platterState.sauce) { spice += 30; fresh += 20; cost += platterState.sauce.cost; }
+      if (platterState.dessert) { sweet += 65; cost += platterState.dessert.cost; }
+
+      umami = Math.min(umami, 100);
+      sweet = Math.min(sweet, 100);
+      spice = Math.min(spice, 100);
+      fresh = Math.min(fresh, 100);
+
+      document.getElementById("stat-umami").innerText = `${umami}%`;
+      document.getElementById("bar-umami").style.width = `${umami}%`;
+
+      document.getElementById("stat-sweet").innerText = `${sweet}%`;
+      document.getElementById("bar-sweet").style.width = `${sweet}%`;
+
+      document.getElementById("stat-spice").innerText = `${spice}%`;
+      document.getElementById("bar-spice").style.width = `${spice}%`;
+
+      document.getElementById("stat-fresh").innerText = `${fresh}%`;
+      document.getElementById("bar-fresh").style.width = `${fresh}%`;
+
+      document.getElementById("platter-total-price").innerText = `₹${cost}`;
+    }
+
+    function lockPlatter() {
+      if (!platterState.base || !platterState.side1) {
+        showToast("Please choose at least a Base and a Warm Side for your fusion platter!");
+        return;
+      }
+      showToast(`Platter Saved! Our Delhi chefs look forward to handcrafting your dynamic culinary layout.`);
+    }
+
+    // -------------------------------------------------------------
+    // RESERVATIONS & SEATING SPATIAL SIMULATOR
+    // -------------------------------------------------------------
+    let selectedTable = null;
+
+    const spacesConfig = {
+      "The Qutub Overlook Terrace": {
+        title: "The Qutub Overlook Terrace",
+        landmark: "🌅 Overlooking Monument Vista",
+        tables: [
+          { id: "T1", cap: "2 Seater", vip: false },
+          { id: "T2", cap: "4 Seater", vip: false },
+          { id: "T3 (VIP)", cap: "Royal Sofa", vip: true },
+          { id: "T4", cap: "2 Seater", vip: false },
+          { id: "T5 (VIP)", cap: "Royal Sofa", vip: true },
+          { id: "T6", cap: "4 Seater", vip: false },
+          { id: "T7", cap: "6 Seater", vip: false },
+          { id: "T8 (VIP)", cap: "Emperor Throne", vip: true }
+        ]
+      },
+      "The Golden Vault": {
+        title: "The Golden Vault",
+        landmark: "👑 Emperor Palace Vault",
+        tables: [
+          { id: "V1", cap: "2 Seater", vip: false },
+          { id: "V2 (VIP)", cap: "Imperial Sofa", vip: true },
+          { id: "V3", cap: "4 Seater", vip: false },
+          { id: "V4 (VIP)", cap: "Imperial Sofa", vip: true },
+          { id: "V5", cap: "2 Seater", vip: false },
+          { id: "V6", cap: "6 Seater", vip: false },
+          { id: "V7 (VIP)", cap: "Golden Chamber", vip: true },
+          { id: "V8", cap: "4 Seater", vip: false }
+        ]
+      },
+      "The Mughal Glasshouse": {
+        title: "The Mughal Glasshouse",
+        landmark: "🌿 Glass Orchid Conservatory",
+        tables: [
+          { id: "G1", cap: "2 Seater", vip: false },
+          { id: "G2", cap: "4 Seater", vip: false },
+          { id: "G3", cap: "4 Seater", vip: false },
+          { id: "G4 (VIP)", cap: "Lotus Arbor", vip: true },
+          { id: "G5", cap: "2 Seater", vip: false },
+          { id: "G6 (VIP)", cap: "Lotus Arbor", vip: true },
+          { id: "G7", cap: "6 Seater", vip: false },
+          { id: "G8 (VIP)", cap: "Jasmine Canopy", vip: true }
+        ]
+      }
+    };
+
+    function updateSpatialLayout() {
+      const spaceKey = document.getElementById("booking-space").value;
+      const config = spacesConfig[spaceKey];
+
+      document.getElementById("current-space-text").innerText = config.title;
+      document.getElementById("spatial-landmark-title").innerText = config.landmark;
+
+      const seatingGrid = document.getElementById("seating-grid");
+      seatingGrid.innerHTML = "";
+
+      config.tables.forEach((tab) => {
+        const isSelected = selectedTable === tab.id;
+        
+        let tabClass = "bg-stone-900/80 border-stone-800 text-stone-400 hover:border-stone-700";
+        if (isSelected) {
+          tabClass = "bg-amber-400 border-amber-500 text-stone-950 font-bold";
+        } else if (tab.vip) {
+          tabClass = "bg-emerald-950/30 border-amber-500/30 text-amber-200";
+        }
+
+        seatingGrid.innerHTML += `
+          <div onclick="selectSeatingTable('${tab.id}')" class="cursor-pointer rounded-xl p-4 text-center border transition-all flex flex-col items-center justify-center ${tabClass}">
+            <span class="text-2xl mb-1">${tab.vip ? "👑" : "🍽️"}</span>
+            <span class="text-[10px] font-bold block">${tab.id}</span>
+            <span class="text-[8px] opacity-75">${tab.cap}</span>
+          </div>
+        `;
+      });
+    }
+
+    function selectSeatingTable(tableId) {
+      selectedTable = tableId;
+      showToast(`Premium seating ${tableId} reserved for your elite group!`);
+      updateSpatialLayout();
+    }
+
+    function setSpaceAndBook(spaceTitle) {
+      document.getElementById("booking-space").value = spaceTitle;
+      switchTab("booking");
+      updateSpatialLayout();
+      showToast(`Viewing seating charts for ${spaceTitle}`);
+    }
+
+    function handleReservationSubmit(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById("booking-name").value.trim();
+      const phone = document.getElementById("booking-phone").value.trim();
+      const guests = document.getElementById("booking-guests").value;
+      const space = document.getElementById("booking-space").value;
+      const date = document.getElementById("booking-date").value;
+      const time = document.getElementById("booking-time").value;
+
+      if (!name || !phone) {
+        showToast("Please supply a valid Name and Contact number!");
+        return;
+      }
+
+      // Populate values in confirmation dialog
+      document.getElementById("conf-name").innerText = name;
+      document.getElementById("conf-space").innerText = space;
+      document.getElementById("conf-guests").innerText = `${guests} Guest${guests !== "1" ? 's' : ''}`;
+      document.getElementById("conf-date").innerText = date;
+      document.getElementById("conf-time").innerText = `${time} Hrs`;
+
+      // Swap viewports
+      document.getElementById("booking-form-wrapper").classList.add("hidden");
+      document.getElementById("booking-confirmation-wrapper").classList.remove("hidden");
+
+      showToast(`Noble Table Reserved successfully in Delhi!`);
+    }
+
+    function resetBookingForm() {
+      document.getElementById("booking-name").value = "";
+      document.getElementById("booking-phone").value = "";
+      document.getElementById("booking-guests").value = "2";
+      document.getElementById("booking-space").value = "The Qutub Overlook Terrace";
+      document.getElementById("booking-date").value = "2026-07-09";
+      document.getElementById("booking-time").value = "20:00";
+      selectedTable = null;
+
+      document.getElementById("booking-form-wrapper").classList.remove("hidden");
+      document.getElementById("booking-confirmation-wrapper").classList.add("hidden");
+      updateSpatialLayout();
+    }
+
+    // -------------------------------------------------------------
+    // ONLOAD INTERACTIVE BOOTSTRAPPER
+    // -------------------------------------------------------------
+    window.onload = function() {
+      // 1. Render initial layout layers
+      renderMatchmaker();
+      renderCuisineSelectors();
+      initMenuPageSelection();
+      renderMenuBook();
+      renderPlatterSlots();
+      updateSpatialLayout();
+    };
+  </script>
+</body>
+</html>
